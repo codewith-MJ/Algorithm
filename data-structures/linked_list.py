@@ -1,6 +1,6 @@
 # 출처: Udemy "Python Data Structures & Algorithms + LEETCODE Exercises" (Scott Barrett) 실습
-# 직접 구현: print_list
-# 강의 제공 코드: Node, __init__, make_empty, append
+# 직접 구현: print_list, append
+# 강의 제공 코드: Node, __init__, make_empty
 
 class Node:
     def __init__(self, value):
@@ -27,6 +27,7 @@ class LinkedList:
         self.length = 0
 
     def append(self, value):
+        # b -> new. 기존 tail이 new를 가리켜야하고, new는 None을 가리켜야함.
         new_node = Node(value)
         if self.head is None:
             self.head = new_node
@@ -38,7 +39,14 @@ class LinkedList:
 
 
 my_linked_list = LinkedList(1)
-my_linked_list.append(2)
-my_linked_list.append(3)
+my_linked_list.make_empty()
 
+my_linked_list.append(1)
+my_linked_list.append(2)
+
+print('Head:', my_linked_list.head.value)
+print('Tail:', my_linked_list.tail.value)
+print('Length:', my_linked_list.length, '\n')
+
+print('Linked List:')
 my_linked_list.print_list()
