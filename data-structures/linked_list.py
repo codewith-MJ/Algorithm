@@ -1,5 +1,5 @@
 # 출처: Udemy "Python Data Structures & Algorithms + LEETCODE Exercises" (Scott Barrett) 실습
-# 직접 구현: print_list, append, pop, prepend, pop_first
+# 직접 구현: print_list, append, pop, prepend, pop_first, get
 # 강의 제공 코드: Node, __init__, make_empty
 
 class Node:
@@ -76,20 +76,21 @@ class LinkedList:
             self.tail = None
         return temp
 
+    def get(self, index):
+        if index < 0 or index >= self.length:
+            return None
+        temp = self.head
+        for _ in range(index):
+            temp = temp.next
+        return temp
 
-my_linked_list = LinkedList(1)
-my_linked_list.append(2)
+
+my_linked_list = LinkedList(11)
 my_linked_list.append(3)
+my_linked_list.append(23)
+my_linked_list.append(7)
 
-popped = my_linked_list.pop_first()
-print('Popped:', popped.value)
-print('Popped node next:', popped.next)
-print('Head:', my_linked_list.head.value)
-print('Length:', my_linked_list.length)
-my_linked_list.print_list()
-
-my_linked_list.pop_first()
-print('Popped:', my_linked_list.pop_first().value)
-print('Head:', my_linked_list.head)
-print('Tail:', my_linked_list.tail)
-print('Pop first on empty list:', my_linked_list.pop_first())
+print('Index 0:', my_linked_list.get(0).value)
+print('Index 3:', my_linked_list.get(3).value)
+print('Index 4:', my_linked_list.get(4))
+print('Index -1:', my_linked_list.get(-1))
