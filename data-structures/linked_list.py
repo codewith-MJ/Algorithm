@@ -1,5 +1,5 @@
 # 출처: Udemy "Python Data Structures & Algorithms + LEETCODE Exercises" (Scott Barrett) 실습
-# 직접 구현: print_list, append, pop, prepend, pop_first, get, set_value
+# 직접 구현: print_list, append, pop, prepend, pop_first, get, set_value, insert, remove, reverse
 # 강의 제공 코드: Node, __init__, make_empty
 
 class Node:
@@ -36,6 +36,7 @@ class LinkedList:
             self.tail.next = new_node
             self.tail = new_node
         self.length += 1
+        return True
 
     def pop(self):
         if self.length == 0:
@@ -93,12 +94,57 @@ class LinkedList:
 
         return False
 
+    def insert(self, index, value):
+        if index < 0 or index > self.length:
+            return False
+        if index == 0:
+            return self.prepend(value)
+        if index == self.length:
+            return self.append(value)
 
-my_linked_list = LinkedList(11)
+        new_node = Node(value)
+        temp = self.get(index-1)
+        new_node.next = temp.next
+        temp.next = new_node
+        self.length += 1
+        return True
+
+    def remove(self, index):
+        if index < 0 or index >= self.length:
+            return None
+        if index == 0:
+            return self.pop_first()
+        if index == self.length - 1:
+            return self.pop()
+
+        pre = self.get(index - 1)
+        temp = pre.next
+        pre.next = temp.next
+        temp.next = None
+        self.length -= 1
+        return temp
+
+    def reverse(self):
+        temp = self.head
+        self.head = self.tail
+        self.tail = temp
+        before = None
+
+        for _ in range(self.length):
+            after = temp.next
+            temp.next = before
+            before = temp
+            temp = after
+
+
+my_linked_list = LinkedList(1)
+my_linked_list.append(2)
 my_linked_list.append(3)
-my_linked_list.append(23)
-my_linked_list.append(7)
+my_linked_list.append(4)
 
-print('Set index 1 to 4:', my_linked_list.set_value(1, 4))
-print('Set index 4 to 99:', my_linked_list.set_value(4, 99))
+my_linked_list.reverse()
+
+print('Head:', my_linked_list.head.value)
+print('Tail:', my_linked_list.tail.value)
+print('Tail next:', my_linked_list.tail.next)
 my_linked_list.print_list()
