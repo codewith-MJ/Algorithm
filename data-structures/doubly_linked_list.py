@@ -1,5 +1,5 @@
 # 출처: Udemy "Python Data Structures & Algorithms + LEETCODE Exercises" (Scott Barrett) 실습
-# 직접 구현: Node.__init__, DoublyLinkedList.__init__, append, pop, prepend, pop_first, get
+# 직접 구현: Node.__init__, DoublyLinkedList.__init__, append, pop, prepend, pop_first, get, set_value
 # 강의 제공 코드: print_list, 실행 예시
 
 class Node:
@@ -92,6 +92,13 @@ class DoublyLinkedList:
                 temp = temp.prev
         return temp
 
+    def set_value(self, index, value):
+        temp = self.get(index)
+        if temp:
+            temp.value = value
+            return True
+        return False
+
 
 my_doubly_linked_list = DoublyLinkedList(11)
 my_doubly_linked_list.append(3)
@@ -99,8 +106,7 @@ my_doubly_linked_list.append(23)
 my_doubly_linked_list.append(7)
 my_doubly_linked_list.append(9)
 
-print('Index 1 (front half):', my_doubly_linked_list.get(1).value)
-print('Index 3 (back half):', my_doubly_linked_list.get(3).value)
-print('Index 4:', my_doubly_linked_list.get(4).value)
-print('Index 5:', my_doubly_linked_list.get(5))
-print('Index -1:', my_doubly_linked_list.get(-1))
+print('Set index 1 to 4:', my_doubly_linked_list.set_value(1, 4))
+print('Set index 3 to 8:', my_doubly_linked_list.set_value(3, 8))
+print('Set index 5 to 99:', my_doubly_linked_list.set_value(5, 99))
+my_doubly_linked_list.print_list()
