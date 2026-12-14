@@ -1,5 +1,5 @@
 # 출처: Udemy "Python Data Structures & Algorithms + LEETCODE Exercises" (Scott Barrett) 실습
-# 직접 구현: Node.__init__, DoublyLinkedList.__init__, append, pop, prepend
+# 직접 구현: Node.__init__, DoublyLinkedList.__init__, append, pop, prepend, pop_first
 # 강의 제공 코드: print_list, 실행 예시
 
 class Node:
@@ -65,20 +65,34 @@ class DoublyLinkedList:
         self.length += 1
         return True
 
+    def pop_first(self):
+        if self.length == 0:
+            return None
+        temp = self.head
+        if self.length == 1:
+            self.head = None
+            self.tail = None
+        else:
+            self.head = self.head.next
+            self.head.prev = None
+            temp.next = None
+        self.length -= 1
+        return temp
 
-my_doubly_linked_list = DoublyLinkedList(2)
+
+my_doubly_linked_list = DoublyLinkedList(1)
+my_doubly_linked_list.append(2)
 my_doubly_linked_list.append(3)
 
-print('Prepend 1 returns:', my_doubly_linked_list.prepend(1))
+popped = my_doubly_linked_list.pop_first()
+print('Popped:', popped.value)
+print('Popped next:', popped.next)
 print('Head:', my_doubly_linked_list.head.value)
-print("Node 2's prev:", my_doubly_linked_list.head.next.prev.value)
-print('Tail:', my_doubly_linked_list.tail.value)
+print('Head prev:', my_doubly_linked_list.head.prev)
 print('Length:', my_doubly_linked_list.length)
-my_doubly_linked_list.print_list()
 
-empty_list = DoublyLinkedList(1)
-empty_list.pop()
-print('Prepend to empty list:', empty_list.prepend(4))
-print('Head:', empty_list.head.value)
-print('Tail:', empty_list.tail.value)
-print('Length:', empty_list.length)
+my_doubly_linked_list.pop_first()
+print('Popped:', my_doubly_linked_list.pop_first().value)
+print('Head:', my_doubly_linked_list.head)
+print('Tail:', my_doubly_linked_list.tail)
+print('Pop first on empty list:', my_doubly_linked_list.pop_first())
