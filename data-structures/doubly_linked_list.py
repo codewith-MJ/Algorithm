@@ -1,5 +1,5 @@
 # 출처: Udemy "Python Data Structures & Algorithms + LEETCODE Exercises" (Scott Barrett) 실습
-# 직접 구현: Node.__init__, DoublyLinkedList.__init__, append, pop, prepend, pop_first
+# 직접 구현: Node.__init__, DoublyLinkedList.__init__, append, pop, prepend, pop_first, get
 # 강의 제공 코드: print_list, 실행 예시
 
 class Node:
@@ -79,20 +79,28 @@ class DoublyLinkedList:
         self.length -= 1
         return temp
 
+    def get(self, index):
+        if index < 0 or index >= self.length:
+            return None
+        temp = self.head
+        if index < self.length / 2:
+            for _ in range(index):
+                temp = temp.next
+        else:
+            temp = self.tail
+            for _ in range(self.length - 1, index, -1):
+                temp = temp.prev
+        return temp
 
-my_doubly_linked_list = DoublyLinkedList(1)
-my_doubly_linked_list.append(2)
+
+my_doubly_linked_list = DoublyLinkedList(11)
 my_doubly_linked_list.append(3)
+my_doubly_linked_list.append(23)
+my_doubly_linked_list.append(7)
+my_doubly_linked_list.append(9)
 
-popped = my_doubly_linked_list.pop_first()
-print('Popped:', popped.value)
-print('Popped next:', popped.next)
-print('Head:', my_doubly_linked_list.head.value)
-print('Head prev:', my_doubly_linked_list.head.prev)
-print('Length:', my_doubly_linked_list.length)
-
-my_doubly_linked_list.pop_first()
-print('Popped:', my_doubly_linked_list.pop_first().value)
-print('Head:', my_doubly_linked_list.head)
-print('Tail:', my_doubly_linked_list.tail)
-print('Pop first on empty list:', my_doubly_linked_list.pop_first())
+print('Index 1 (front half):', my_doubly_linked_list.get(1).value)
+print('Index 3 (back half):', my_doubly_linked_list.get(3).value)
+print('Index 4:', my_doubly_linked_list.get(4).value)
+print('Index 5:', my_doubly_linked_list.get(5))
+print('Index -1:', my_doubly_linked_list.get(-1))
